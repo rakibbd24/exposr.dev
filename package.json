@@ -1,0 +1,72 @@
+{
+  "name": "cloudflared-manager",
+  "version": "1.0.0",
+  "description": "Desktop GUI for managing Cloudflare tunnels",
+  "main": "electron/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "concurrently \"cross-env BROWSER=none npm run react-start\" \"wait-on http://localhost:4727 && npm run electron-start\"",
+    "react-start": "cross-env PORT=4727 react-scripts start",
+    "electron-start": "cross-env NODE_ENV=development electron .",
+    "build": "npm run react-build && npm run electron-build",
+    "react-build": "react-scripts build",
+    "electron-build": "electron-builder",
+    "download-binaries": "node scripts/download-binaries.js",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "com.yourname.cloudflared-manager",
+    "productName": "Cloudflared Manager",
+    "extends": null,
+    "files": [
+      "build/**/*",
+      "electron/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "resources",
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "resources/icon.icns",
+      "target": ["dmg", "zip"],
+      "extraResources": [
+        { "from": "resources/bin/cloudflared-mac-arm64", "to": "bin/cloudflared", "filter": ["**/*"] }
+      ]
+    },
+    "win": {
+      "icon": "resources/icon.ico",
+      "target": ["nsis", "portable"],
+      "extraResources": [
+        { "from": "resources/bin/cloudflared-win.exe", "to": "bin/cloudflared.exe" }
+      ]
+    },
+    "linux": {
+      "icon": "resources/icon.png",
+      "target": ["AppImage", "deb"],
+      "extraResources": [
+        { "from": "resources/bin/cloudflared-linux", "to": "bin/cloudflared" }
+      ]
+    }
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "cross-env": "^7.0.3",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.0",
+    "wait-on": "^7.2.0"
+  },
+  "browserslist": {
+    "production": [">0.2%", "not dead", "not op_mini all"],
+    "development": ["last 1 chrome version"]
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+build/
+dist/
+.env
+.DS_Store
+# Optionally ignore binaries if you download them in CI
+# resources/bin/
